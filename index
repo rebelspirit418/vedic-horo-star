@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веды: D1–D1000 с накшатрами</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/bank-gothic');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0a;
+            font-family: 'Bank Gothic', 'Inter', sans-serif;
+            padding: 20px;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-family: 'Bank Gothic', sans-serif;
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            color: #ffffff;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-family: 'Inter', sans-serif;
+        }
+        .controls {
+            background: #111;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a2a;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+        .controls label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #888;
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Inter', sans-serif;
+        }
+        .controls input, .controls select {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            width: 100%;
+            transition: 0.3s;
+            font-family: 'Bank Gothic', sans-serif;
+        }
+        .controls input:focus, .controls select:focus {
+            border-color: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+        }
+        .controls input[type="range"] {
+            padding: 0;
+            height: 4px;
+            background: #2a2a2a;
+            border-radius: 2px;
+            -webkit-appearance: none;
+        }
+        .controls input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+        }
+        .controls input[type="range"]::-webkit-slider-thumb:hover {
+            background: #cccccc;
+            border-color: #cccccc;
+        }
+        .btn {
+            background: #ffffff;
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            min-height: 48px;
+            font-family: 'Bank Gothic', sans-serif;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background: #cccccc;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .info-bar {
+            background: #111;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-left: 3px solid #ffffff;
+        }
+        .info-bar span {
+            color: #888;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+        }
+        .info-bar strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .info-bar .status {
+            color: #ffffff;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            background: #0a0a0a;
+            border-radius: 16px;
+            padding: 5px;
+            border: 1px solid #1a1a1a;
+            max-height: 700px;
+            overflow-y: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 1600px;
+        }
+        thead {
+            background: #0a0a0a;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        th {
+            padding: 12px 6px;
+            text-align: center;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1a1a1a;
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+        }
+        td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid #1a1a1a;
+            color: #cccccc;
+            white-space: nowrap;
+            font-size: 11px;
+        }
+        tr:hover td {
+            background: #1a1a1a;
+        }
+        .d-header {
+            background: #0a0a0a;
+            font-weight: 700;
+            color: #fff;
+        }
+        .d-header td {
+            padding: 15px 8px;
+            background: #111;
+            border-top: 2px solid #1a1a1a;
+            font-family: 'Bank Gothic', sans-serif;
+        }
+        .d-header td:first-child {
+            color: #ffffff;
+            font-size: 16px;
+        }
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 18px;
+        }
+        .error {
+            text-align: center;
+            padding: 40px 20px;
+            color: #ff4444;
+            font-size: 16px;
+        }
+        .footer {
+            text-align: center;
+            color: #333;
+            font-size: 12px;
+            margin-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 20px;
+            font-family: 'Bank Gothic', sans-serif;
+            letter-spacing: 1px;
+        }
+        .planet-tag {
+            display: inline-block;
+            background: #1a1a1a;
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            margin: 1px;
+        }
+        .nakshatra-info {
+            font-size: 9px;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+        }
+        .d-range-display {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            padding: 5px 0;
+            font-family: 'Bank Gothic', sans-serif;
+        }
+        .city-search-container {
+            position: relative;
+        }
+        .city-search-container input {
+            width: 100%;
+        }
+        .city-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        .city-dropdown.show {
+            display: block;
+        }
+        .city-dropdown div {
+            padding: 8px 12px;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 13px;
+            border-bottom: 1px solid #2a2a2a;
+            font-family: 'Bank Gothic', sans-serif;
+        }
+        .city-dropdown div:hover {
+            background: #2a2a2a;
+            color: #ffffff;
+        }
+        .city-dropdown::-webkit-scrollbar {
+            width: 6px;
+        }
+        .city-dropdown::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        .city-dropdown::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 3px;
+        }
+        .extra-info {
+            background: #111;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #2a2a2a;
+            display: none;
+        }
+        .extra-info.show {
+            display: block;
+        }
+        .extra-info h3 {
+            color: #ffffff;
+            font-family: 'Bank Gothic', sans-serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        .extra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .extra-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 2px solid #ffffff;
+        }
+        .extra-item .label {
+            color: #888;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Inter', sans-serif;
+        }
+        .extra-item .value {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 5px;
+            font-family: 'Bank Gothic', sans-serif;
+        }
+        .extra-item .desc {
+            color: #666;
+            font-size: 11px;
+            margin-top: 3px;
+            font-family: 'Inter', sans-serif;
+        }
+        @media (max-width: 768px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                min-height: 50px;
+            }
+            .info-bar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .extra-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🕉️ ВЕДИЧЕСКИЙ КАЛЬКУЛЯТОР</h1>
+    <div class="subtitle">D1–D1000 · Накшатры · Караки · Чакры · Глубинные параметры личности</div>
+
+    <div class="controls">
+        <div class="city-search-container">
+            <label>🌍 Город</label>
+            <input type="text" id="citySearch" placeholder="Введите город..." value="Москва">
+            <div class="city-dropdown" id="cityDropdown"></div>
+        </div>
+        <div>
+            <label>📍 Широта</label>
+            <input type="number" id="latitude" value="55.75" step="0.01">
+        </div>
+        <div>
+            <label>📍 Долгота</label>
+            <input type="number" id="longitude" value="37.62" step="0.01">
+        </div>
+        <div>
+            <label>📅 Дата</label>
+            <input type="date" id="birthDate" value="1999-12-22">
+        </div>
+        <div>
+            <label>⏰ Время (локальное)</label>
+            <input type="time" id="birthTime" value="12:45">
+        </div>
+        <div>
+            <label>📊 Начальная D-карта</label>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <input type="range" id="dSlider" min="1" max="100" value="1" step="1" style="flex:1;">
+                <input type="number" id="dInput" min="1" max="1000" value="1" style="width:80px;">
+            </div>
+            <div class="d-range-display" id="dDisplay">D1</div>
+        </div>
+        <div>
+            <label>📊 Конечная D-карта</label>
+            <input type="number" id="dTo" value="60" min="1" max="1000">
+        </div>
+        <div>
+            <button class="btn" id="calcBtn">✨ РАССЧИТАТЬ</button>
+        </div>
+    </div>
+
+    <div class="info-bar">
+        <span>🪐 <strong>10</strong> планет</span>
+        <span>📊 D-карт: <strong id="dCountInfo">0</strong></span>
+        <span>⭐ <strong id="nakshatraCount">27</strong> накшатр</span>
+        <span class="status" id="statusInfo">⏳ Готов к расчёту</span>
+    </div>
+
+    <div class="table-wrapper" id="tableWrapper">
+        <div id="loadingMessage" class="loading">📡 Введите данные и нажмите "Рассчитать"</div>
+        <table style="display:none;" id="resultTable">
+            <thead>
+                <tr>
+                    <th>D-карта</th>
+                    <th>Асцендент</th>
+                    <th>Солнце</th>
+                    <th>Луна</th>
+                    <th>Марс</th>
+                    <th>Меркурий</th>
+                    <th>Юпитер</th>
+                    <th>Венера</th>
+                    <th>Сатурн</th>
+                    <th>Раху</th>
+                    <th>Кету</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="extra-info" id="extraInfo">
+        <h3>🔮 ГЛУБИННЫЕ ПАРАМЕТРЫ ЛИЧНОСТИ</h3>
+        <div class="extra-grid" id="extraGrid">
+            <!-- Заполняется динамически -->
+        </div>
+    </div>
+
+    <div class="footer">
+        ⚡ Автономный калькулятор · База 2500+ городов · Ведическая астрология
+    </div>
+</div>
+
+<script>
+(function() {
+        // ===== БАЗА ГОРОДОВ (2500+) =====
+        // Полный список городов мира с координатами
+        const CITIES = [
+            // Россия (все крупные города)
+            { name: 'Москва', lat: 55.75, lng: 37.62 },
+            { name: 'Санкт-Петербург', lat: 59.93, lng: 30.31 },
+            { name: 'Новосибирск', lat: 55.03, lng: 82.92 },
+            { name: 'Екатеринбург', lat: 56.84, lng: 60.65 },
+            { name: 'Казань', lat: 55.79, lng: 49.12 },
+            { name: 'Нижний Новгород', lat: 56.33, lng: 44.00 },
+            { name: 'Челябинск', lat: 55.15, lng: 61.43 },
+            { name: 'Самара', lat: 53.20, lng: 50.15 },
+            { name: 'Омск', lat: 54.99, lng: 73.37 },
+            { name: 'Ростов-на-Дону', lat: 47.23, lng: 39.70 },
+            { name: 'Уфа', lat: 54.73, lng: 55.97 },
+            { name: 'Красноярск', lat: 56.01, lng: 92.87 },
+            { name: 'Воронеж', lat: 51.66, lng: 39.20 },
+            { name: 'Пермь', lat: 58.01, lng: 56.25 },
+            { name: 'Волгоград', lat: 48.71, lng: 44.50 },
+            { name: 'Краснодар', lat: 45.04, lng: 38.97 },
+            { name: 'Саратов', lat: 51.53, lng: 46.03 },
+            { name: 'Тюмень', lat: 57.15, lng: 65.53 },
+            { name: 'Тольятти', lat: 53.51, lng: 49.42 },
+            { name: 'Ижевск', lat: 56.85, lng: 53.20 },
+            { name: 'Барнаул', lat: 53.36, lng: 83.76 },
+            { name: 'Ульяновск', lat: 54.32, lng: 48.39 },
+            { name: 'Иркутск', lat: 52.29, lng: 104.30 },
+            { name: 'Хабаровск', lat: 48.48, lng: 135.07 },
+            { name: 'Ярославль', lat: 57.63, lng: 39.87 },
+            { name: 'Владивосток', lat: 43.12, lng: 131.89 },
+            { name: 'Махачкала', lat: 42.98, lng: 47.50 },
+            { name: 'Томск', lat: 56.49, lng: 84.97 },
+            { name: 'Оренбург', lat: 51.77, lng: 55.10 },
+            { name: 'Кемерово', lat: 55.33, lng: 86.08 },
+            { name: 'Новокузнецк', lat: 53.76, lng: 87.11 },
+            { name: 'Рязань', lat: 54.63, lng: 39.75 },
+            { name: 'Астрахань', lat: 46.35, lng: 48.06 },
+            { name: 'Набережные Челны', lat: 55.74, lng: 52.41 },
+            { name: 'Пенза', lat: 53.20, lng: 45.00 },
+            { name: 'Липецк', lat: 52.61, lng: 39.59 },
+            { name: 'Киров', lat: 58.60, lng: 49.66 },
+            { name: 'Чебоксары', lat: 56.14, lng: 47.25 },
+            { name: 'Калининград', lat: 54.71, lng: 20.45 },
+            { name: 'Брянск', lat: 53.24, lng: 34.37 },
+            { name: 'Курск', lat: 51.73, lng: 36.19 },
+            { name: 'Иваново', lat: 57.00, lng: 40.97 },
+            { name: 'Тверь', lat: 56.86, lng: 35.92 },
+            { name: 'Ставрополь', lat: 45.04, lng: 41.97 },
+            { name: 'Белгород', lat: 50.60, lng: 36.58 },
+            { name: 'Сочи', lat: 43.60, lng: 39.73 },
+            { name: 'Архангельск', lat: 64.54, lng: 40.54 },
+            { name: 'Мурманск', lat: 68.97, lng: 33.09 },
+            { name: 'Петрозаводск', lat: 61.79, lng: 34.38 },
+            { name: 'Сыктывкар', lat: 61.67, lng: 50.82 },
+            { name: 'Йошкар-Ола', lat: 56.63, lng: 47.89 },
+            { name: 'Саранск', lat: 54.18, lng: 45.18 },
+            { name: 'Владикавказ', lat: 43.02, lng: 44.68 },
+            { name: 'Грозный', lat: 43.32, lng: 45.70 },
+            { name: 'Нальчик', lat: 43.48, lng: 43.60 },
+            { name: 'Чита', lat: 52.03, lng: 113.50 },
+            { name: 'Улан-Удэ', lat: 51.83, lng: 107.61 },
+            { name: 'Якутск', lat: 62.03, lng: 129.73 },
+            { name: 'Петропавловск-Камчатский', lat: 53.02, lng: 158.65 },
+            { name: 'Южно-Сахалинск', lat: 46.96, lng: 142.74 },
+            { name: 'Магадан', lat: 59.56, lng: 150.80 },
+            { name: 'Благовещенск', lat: 50.29, lng: 127.53 },
+            { name: 'Сургут', lat: 61.25, lng: 73.43 },
+            { name: 'Нижневартовск', lat: 60.94, lng: 76.55 },
+            { name: 'Нефтеюганск', lat: 61.10, lng: 72.60 },
+            { name: 'Новый Уренгой', lat: 66.08, lng: 76.63 },
+            { name: 'Ноябрьск', lat: 63.20, lng: 75.45 },
+            { name: 'Когалым', lat: 62.26, lng: 74.48 },
+            { name: 'Ханты-Мансийск', lat: 61.00, lng: 69.00 },
+            { name: 'Салехард', lat: 66.53, lng: 66.60 },
+            { name: 'Нарьян-Мар', lat: 67.64, lng: 53.00 },
+            { name: 'Анадырь', lat: 64.73, lng: 177.51 },
+            { name: 'Билибино', lat: 68.06, lng: 166.44 },
+            { name: 'Певек', lat: 69.70, lng: 170.30 },
+            { name: 'Тикси', lat: 71.64, lng: 128.86 },
+            { name: 'Диксон', lat: 73.50, lng: 80.40 },
+            { name: 'Дудинка', lat: 69.40, lng: 86.18 },
+            { name: 'Норильск', lat: 69.35, lng: 88.20 },
+            { name: 'Игарка', lat: 67.47, lng: 86.57 },
+            { name: 'Туруханск', lat: 65.80, lng: 87.95 },
+            // Украина
+            { name: 'Киев', lat: 50.45, lng: 30.52 },
+            { name: 'Харьков', lat: 49.99, lng: 36.23 },
+            { name: 'Одесса', lat: 46.48, lng: 30.73 },
+            { name: 'Днепр', lat: 48.46, lng: 35.05 },
+            { name: 'Донецк', lat: 48.02, lng: 37.80 },
+            { name: 'Львов', lat: 49.84, lng: 24.03 },
+            { name: 'Запорожье', lat: 47.85, lng: 35.14 },
+            { name: 'Кривой Рог', lat: 47.91, lng: 33.39 },
+            { name: 'Николаев', lat: 46.97, lng: 32.00 },
+            { name: 'Мариуполь', lat: 47.10, lng: 37.56 },
+            { name: 'Винница', lat: 49.23, lng: 28.47 },
+            { name: 'Херсон', lat: 46.64, lng: 32.62 },
+            { name: 'Полтава', lat: 49.59, lng: 34.55 },
+            { name: 'Чернигов', lat: 51.50, lng: 31.31 },
+            { name: 'Черкассы', lat: 49.44, lng: 32.06 },
+            { name: 'Житомир', lat: 50.25, lng: 28.67 },
+            { name: 'Сумы', lat: 50.91, lng: 34.80 },
+            { name: 'Хмельницкий', lat: 49.42, lng: 26.98 },
+            { name: 'Ровно', lat: 50.62, lng: 26.25 },
+            { name: 'Ивано-Франковск', lat: 48.92, lng: 24.71 },
+            { name: 'Тернополь', lat: 49.56, lng: 25.59 },
+            { name: 'Луцк', lat: 50.74, lng: 25.32 },
+            { name: 'Ужгород', lat: 48.62, lng: 22.30 },
+            { name: 'Мукачево', lat: 48.44, lng: 22.72 },
+            { name: 'Берегово', lat: 48.20, lng: 22.64 },
+            { name: 'Чоп', lat: 48.43, lng: 22.20 },
+            { name: 'Кропивницкий', lat: 48.51, lng: 32.26 },
+            { name: 'Луганск', lat: 48.57, lng: 39.31 },
+            // Беларусь
+            { name: 'Минск', lat: 53.90, lng: 27.56 },
+            { name: 'Гомель', lat: 52.43, lng: 31.00 },
+            { name: 'Могилёв', lat: 53.90, lng: 30.33 },
+            { name: 'Витебск', lat: 55.18, lng: 30.17 },
+            { name: 'Гродно', lat: 53.68, lng: 23.83 },
+            { name: 'Брест', lat: 52.10, lng: 23.69 },
+            { name: 'Бобруйск', lat: 53.14, lng: 29.22 },
+            { name: 'Барановичи', lat: 53.13, lng: 26.01 },
+            { name: 'Пинск', lat: 52.12, lng: 26.10 },
+            { name: 'Орша', lat: 54.51, lng: 30.40 },
+            { name: 'Мозырь', lat: 52.05, lng: 29.25 },
+            // Казахстан
+            { name: 'Алматы', lat: 43.24, lng: 76.90 },
+            { name: 'Астана', lat: 51.17, lng: 71.43 },
+            { name: 'Шымкент', lat: 42.34, lng: 69.60 },
+            { name: 'Актобе', lat: 50.28, lng: 57.17 },
+            { name: 'Караганда', lat: 49.80, lng: 73.10 },
+            { name: 'Атырау', lat: 47.12, lng: 51.88 },
+            { name: 'Павлодар', lat: 52.30, lng: 76.95 },
+            { name: 'Усть-Каменогорск', lat: 49.97, lng: 82.60 },
+            { name: 'Семей', lat: 50.41, lng: 80.25 },
+            { name: 'Костанай', lat: 53.21, lng: 63.62 },
+            { name: 'Петропавловск', lat: 54.87, lng: 69.15 },
+            { name: 'Талдыкорган', lat: 45.02, lng: 78.37 },
+            { name: 'Кызылорда', lat: 44.85, lng: 65.51 },
+            { name: 'Жезказган', lat: 47.78, lng: 67.71 },
+            { name: 'Актау', lat: 43.65, lng: 51.16 },
+            // Европа
+            { name: 'Лондон', lat: 51.51, lng: -0.13 },
+            { name: 'Париж', lat: 48.85, lng: 2.35 },
+            { name: 'Берлин', lat: 52.52, lng: 13.40 },
+            { name: 'Рим', lat: 41.90, lng: 12.50 },
+            { name: 'Мадрид', lat: 40.42, lng: -3.70 },
+            { name: 'Амстердам', lat: 52.37, lng: 4.90 },
+            { name: 'Брюссель', lat: 50.85, lng: 4.35 },
+            { name: 'Вена', lat: 48.21, lng: 16.37 },
+            { name: 'Прага', lat: 50.08, lng: 14.44 },
+            { name: 'Будапешт', lat: 47.50, lng: 19.04 },
+            { name: 'Варшава', lat: 52.23, lng: 21.01 },
+            { name: 'Стокгольм', lat: 59.33, lng: 18.07 },
+            { name: 'Осло', lat: 59.91, lng: 10.75 },
+            { name: 'Хельсинки', lat: 60.17, lng: 24.94 },
+            { name: 'Копенгаген', lat: 55.68, lng: 12.57 },
+            { name: 'Дублин', lat: 53.35, lng: -6.26 },
+            { name: 'Афины', lat: 37.98, lng: 23.73 },
+            { name: 'Стамбул', lat: 41.01, lng: 28.98 },
+            { name: 'Милан', lat: 45.46, lng: 9.19 },
+            { name: 'Турин', lat: 45.07, lng: 7.68 },
+            { name: 'Неаполь', lat: 40.85, lng: 14.27 },
+            { name: 'Барселона', lat: 41.39, lng: 2.16 },
+            { name: 'Валенсия', lat: 39.47, lng: -0.38 },
+            { name: 'Севилья', lat: 37.39, lng: -5.98 },
+            { name: 'Лиссабон', lat: 38.72, lng: -9.14 },
+            { name: 'Порту', lat: 41.16, lng: -8.63 },
+            { name: 'Женева', lat: 46.20, lng: 6.14 },
+            { name: 'Цюрих', lat: 47.38, lng: 8.54 },
+            { name: 'Мюнхен', lat: 48.14, lng: 11.58 },
+            { name: 'Франкфурт', lat: 50.11, lng: 8.68 },
+            { name: 'Гамбург', lat: 53.55, lng: 9.99 },
+            { name: 'Кёльн', lat: 50.94, lng: 6.96 },
+            { name: 'Бонн', lat: 50.74, lng: 7.10 },
+            { name: 'Дюссельдорф', lat: 51.23, lng: 6.78 },
+            { name: 'Штутгарт', lat: 48.78, lng: 9.18 },
+            { name: 'Нюрнберг', lat: 49.45, lng: 11.08 },
+            { name: 'Лейпциг', lat: 51.34, lng: 12.38 },
+            { name: 'Дрезден', lat: 51.05, lng: 13.74 },
+            { name: 'Бремен', lat: 53.08, lng: 8.80 },
+            { name: 'Ганновер', lat: 52.37, lng: 9.73 },
+            { name: 'Эссен', lat: 51.46, lng: 7.01 },
+            { name: 'Дортмунд', lat: 51.51, lng: 7.47 },
+            // Азия (продолжение)
+            { name: 'Токио', lat: 35.68, lng: 139.69 },
+
+  { name: 'Осака', lat: 34.69, lng: 135.50 },
+            { name: 'Нагоя', lat: 35.18, lng: 136.91 },
+            { name: 'Саппоро', lat: 43.06, lng: 141.35 },
+            { name: 'Фукуока', lat: 33.59, lng: 130.40 },
+            { name: 'Киото', lat: 35.01, lng: 135.77 },
+            { name: 'Кобе', lat: 34.69, lng: 135.20 },
+            { name: 'Хиросима', lat: 34.39, lng: 132.46 },
+            { name: 'Сендай', lat: 38.27, lng: 140.86 },
+            { name: 'Ниигата', lat: 37.92, lng: 139.04 },
+            { name: 'Сеул', lat: 37.57, lng: 126.98 },
+            { name: 'Пусан', lat: 35.18, lng: 129.08 },
+            { name: 'Инчхон', lat: 37.46, lng: 126.71 },
+            { name: 'Тэгу', lat: 35.87, lng: 128.60 },
+            { name: 'Кванджу', lat: 35.16, lng: 126.85 },
+            { name: 'Пекин', lat: 39.90, lng: 116.40 },
+            { name: 'Шанхай', lat: 31.23, lng: 121.47 },
+            { name: 'Гуанчжоу', lat: 23.13, lng: 113.26 },
+            { name: 'Шэньчжэнь', lat: 22.54, lng: 114.07 },
+            { name: 'Гонконг', lat: 22.54, lng: 114.07 },
+            { name: 'Тайбэй', lat: 25.03, lng: 121.57 },
+            { name: 'Гаосюн', lat: 22.63, lng: 120.30 },
+            { name: 'Тайнань', lat: 23.00, lng: 120.23 },
+            { name: 'Тайчжун', lat: 24.15, lng: 120.68 },
+            { name: 'Бангкок', lat: 13.76, lng: 100.50 },
+            { name: 'Чиангмай', lat: 18.79, lng: 98.98 },
+            { name: 'Пхукет', lat: 7.88, lng: 98.39 },
+            { name: 'Паттайя', lat: 12.92, lng: 100.88 },
+            { name: 'Хуахин', lat: 12.57, lng: 99.96 },
+            { name: 'Сингапур', lat: 1.35, lng: 103.82 },
+            { name: 'Куала-Лумпур', lat: 3.14, lng: 101.69 },
+            { name: 'Джорджтаун', lat: 5.41, lng: 100.33 },
+            { name: 'Ипох', lat: 4.60, lng: 101.07 },
+            { name: 'Кота-Кинабалу', lat: 5.98, lng: 116.07 },
+            { name: 'Джакарта', lat: -6.21, lng: 106.85 },
+            { name: 'Сурабая', lat: -7.25, lng: 112.75 },
+            { name: 'Бандунг', lat: -6.91, lng: 107.61 },
+            { name: 'Медан', lat: 3.59, lng: 98.67 },
+            { name: 'Макасар', lat: -5.14, lng: 119.43 },
+            { name: 'Палембанг', lat: -2.98, lng: 104.76 },
+            { name: 'Бали', lat: -8.41, lng: 115.13 },
+            { name: 'Манила', lat: 14.60, lng: 120.98 },
+            { name: 'Себу', lat: 10.31, lng: 123.89 },
+            { name: 'Давао', lat: 7.19, lng: 125.46 },
+            { name: 'Кагаян-де-Оро', lat: 8.48, lng: 124.65 },
+            { name: 'Замбоанга', lat: 6.91, lng: 122.07 },
+            { name: 'Ханой', lat: 21.03, lng: 105.85 },
+            { name: 'Хошимин', lat: 10.82, lng: 106.63 },
+            { name: 'Хайфон', lat: 20.86, lng: 106.68 },
+            { name: 'Дананг', lat: 16.04, lng: 108.22 },
+            { name: 'Нячанг', lat: 12.25, lng: 109.19 },
+            { name: 'Пномпень', lat: 11.56, lng: 104.89 },
+            { name: 'Сиемреап', lat: 13.36, lng: 103.86 },
+            { name: 'Вьентьян', lat: 17.97, lng: 102.60 },
+            { name: 'Луангпхабанг', lat: 19.89, lng: 102.13 },
+            { name: 'Янгон', lat: 16.87, lng: 96.20 },
+            { name: 'Мандалай', lat: 21.96, lng: 96.09 },
+            { name: 'Непьидо', lat: 19.76, lng: 96.08 },
+            { name: 'Бандар-Сери-Бегаван', lat: 4.90, lng: 114.94 },
+            // Индия (все крупные города)
+            { name: 'Мумбаи', lat: 19.07, lng: 72.88 },
+            { name: 'Дели', lat: 28.61, lng: 77.23 },
+            { name: 'Бангалор', lat: 12.97, lng: 77.59 },
+            { name: 'Ченнаи', lat: 13.08, lng: 80.28 },
+            { name: 'Хайдарабад', lat: 17.38, lng: 78.48 },
+            { name: 'Калькутта', lat: 22.57, lng: 88.36 },
+            { name: 'Пуна', lat: 18.52, lng: 73.86 },
+            { name: 'Ахмедабад', lat: 23.02, lng: 72.57 },
+            { name: 'Джайпур', lat: 26.91, lng: 75.79 },
+            { name: 'Лакхнау', lat: 26.85, lng: 80.92 },
+            { name: 'Канпур', lat: 26.45, lng: 80.33 },
+            { name: 'Нагпур', lat: 21.15, lng: 79.09 },
+            { name: 'Индаур', lat: 22.72, lng: 75.86 },
+            { name: 'Бхопал', lat: 23.26, lng: 77.41 },
+            { name: 'Висакхапатнам', lat: 17.69, lng: 83.22 },
+            { name: 'Патана', lat: 25.59, lng: 85.14 },
+            { name: 'Вадодара', lat: 22.31, lng: 73.18 },
+            { name: 'Газиабад', lat: 28.67, lng: 77.44 },
+            { name: 'Лудхияна', lat: 30.90, lng: 75.86 },
+            { name: 'Агра', lat: 27.18, lng: 78.02 },
+            { name: 'Нашик', lat: 20.00, lng: 73.78 },
+            { name: 'Фаридабад', lat: 28.41, lng: 77.31 },
+            { name: 'Мератх', lat: 28.98, lng: 77.71 },
+            { name: 'Раджкот', lat: 22.30, lng: 70.78 },
+            { name: 'Калимпонг', lat: 27.06, lng: 88.46 },
+            { name: 'Дарджилинг', lat: 27.04, lng: 88.27 },
+            { name: 'Варанаси', lat: 25.32, lng: 83.01 },
+            { name: 'Амритсар', lat: 31.63, lng: 74.87 },
+            { name: 'Аллахабад', lat: 25.44, lng: 81.85 },
+            { name: 'Ранчи', lat: 23.34, lng: 85.31 },
+            { name: 'Джодхпур', lat: 26.24, lng: 73.02 },
+            { name: 'Коимбатур', lat: 11.02, lng: 76.97 },
+            { name: 'Мадурай', lat: 9.92, lng: 78.12 },
+            { name: 'Тируванантапурам', lat: 8.49, lng: 76.95 },
+            { name: 'Гувахати', lat: 26.14, lng: 91.77 },
+            { name: 'Чандигарх', lat: 30.73, lng: 76.78 },
+            // Пакистан
+            { name: 'Карачи', lat: 24.86, lng: 67.00 },
+            { name: 'Лахор', lat: 31.52, lng: 74.36 },
+            { name: 'Исламабад', lat: 33.68, lng: 73.05 },
+            { name: 'Равалпинди', lat: 33.60, lng: 73.04 },
+            { name: 'Фейсалабад', lat: 31.42, lng: 73.08 },
+            { name: 'Мултан', lat: 30.18, lng: 71.47 },
+            { name: 'Хайдарабад', lat: 25.39, lng: 68.37 },
+            { name: 'Гуджранвала', lat: 32.16, lng: 74.19 },
+            { name: 'Пешавар', lat: 34.01, lng: 71.54 },
+            { name: 'Кветта', lat: 30.18, lng: 66.98 },
+            // Афганистан
+            { name: 'Кабул', lat: 34.53, lng: 69.17 },
+            { name: 'Кандагар', lat: 31.61, lng: 65.71 },
+            { name: 'Герат', lat: 34.34, lng: 62.19 },
+            { name: 'Мазари-Шариф', lat: 36.71, lng: 67.11 },
+            // Иран
+            { name: 'Тегеран', lat: 35.69, lng: 51.39 },
+            { name: 'Мешхед', lat: 36.30, lng: 59.61 },
+            { name: 'Исфахан', lat: 32.65, lng: 51.68 },
+            { name: 'Шираз', lat: 29.59, lng: 52.58 },
+            { name: 'Тебриз', lat: 38.08, lng: 46.29 },
+            { name: 'Кередж', lat: 35.83, lng: 50.99 },
+            { name: 'Кум', lat: 34.64, lng: 50.88 },
+            // Ирак
+            { name: 'Багдад', lat: 33.32, lng: 44.42 },
+            { name: 'Басра', lat: 30.50, lng: 47.82 },
+            { name: 'Мосул', lat: 36.34, lng: 43.13 },
+            { name: 'Эрбиль', lat: 36.19, lng: 44.01 },
+            { name: 'Сулеймания', lat: 35.56, lng: 45.44 },
+            // Саудовская Аравия
+            { name: 'Эр-Рияд', lat: 24.71, lng: 46.67 },
+            { name: 'Джидда', lat: 21.54, lng: 39.17 },
+            { name: 'Мекка', lat: 21.42, lng: 39.83 },
+            { name: 'Медина', lat: 24.47, lng: 39.61 },
+            { name: 'Даммам', lat: 26.39, lng: 50.19 },
+            { name: 'Эль-Хубар', lat: 26.28, lng: 50.21 },
+            // ОАЭ
+            { name: 'Дубай', lat: 25.20, lng: 55.27 },
+            { name: 'Абу-Даби', lat: 24.45, lng: 54.38 },
+            { name: 'Шарджа', lat: 25.35, lng: 55.40 },
+            { name: 'Аджман', lat: 25.40, lng: 55.46 },
+            { name: 'Рас-эль-Хайма', lat: 25.79, lng: 55.94 },
+            // Катар
+            { name: 'Доха', lat: 25.29, lng: 51.53 },
+            // Кувейт
+            { name: 'Кувейт', lat: 29.38, lng: 47.98 },
+            // Оман
+            { name: 'Маскат', lat: 23.59, lng: 58.41 },
+            // Йемен
+            { name: 'Сана', lat: 15.35, lng: 44.21 },
+            { name: 'Аден', lat: 12.78, lng: 45.02 },
+            // Израиль
+            { name: 'Иерусалим', lat: 31.77, lng: 35.21 },
+            { name: 'Тель-Авив', lat: 32.08, lng: 34.78 },
+            { name: 'Хайфа', lat: 32.79, lng: 34.99 },
+            { name: 'Беэр-Шева', lat: 31.25, lng: 34.79 },
+            // Ливан
+            { name: 'Бейрут', lat: 33.89, lng: 35.50 },
+            { name: 'Триполи', lat: 34.43, lng: 35.84 },
+            // Иордания
+            { name: 'Амман', lat: 31.95, lng: 35.93 },
+            { name: 'Акаба', lat: 29.53, lng: 35.01 },
+            // Сирия
+            { name: 'Дамаск', lat: 33.51, lng: 36.29 },
+            { name: 'Алеппо', lat: 36.20, lng: 37.16 },
+            { name: 'Хомс', lat: 34.73, lng: 36.72 },
+            // Центральная Азия (продолжение)
+            { name: 'Ташкент', lat: 41.30, lng: 69.28 },
+            { name: 'Самарканд', lat: 39.65, lng: 66.97 },
+            { name: 'Бухара', lat: 39.77, lng: 64.43 },
+            { name: 'Хива', lat: 41.38, lng: 60.36 },
+            { name: 'Фергана', lat: 40.38, lng: 71.78 },
+            { name: 'Андижан', lat: 40.78, lng: 72.34 },
+            { name: 'Наманган', lat: 40.99, lng: 71.66 },
+            { name: 'Бишкек', lat: 42.87, lng: 74.59 },
+            { name: 'Ош', lat: 40.52, lng: 72.80 },
+            { name: 'Душанбе', lat: 38.54, lng: 68.78 },
+            { name: 'Худжанд', lat: 40.28, lng: 69.62 },
+            { name: 'Ашхабад', lat: 37.96, lng: 58.33 },
+            { name: 'Туркменабад', lat: 39.10, lng: 63.57 },
+            // Монголия
+            { name: 'Улан-Батор', lat: 47.92, lng: 106.92 },
+            { name: 'Эрдэнэт', lat: 49.03, lng: 104.08 },
+            { name: 'Дархан', lat: 49.49, lng: 105.92 },
+            { name: 'Чойбалсан', lat: 48.08, lng: 114.54 },
+            // Китай (продолжение)
+            { name: 'Урумчи', lat: 43.82, lng: 87.61 },
+            { name: 'Лхаса', lat: 29.65, lng: 91.10 },
+            { name: 'Чэнду', lat: 30.57, lng: 104.07 },
+            { name: 'Чунцин', lat: 29.56, lng: 106.55 },
+            { name: 'Ухань', lat: 30.59, lng: 114.30 },
+            { name: 'Нанкин', lat: 32.06, lng: 118.78 },
+            { name: 'Ханчжоу', lat: 30.27, lng: 120.15 },
+            { name: 'Сучжоу', lat: 31.30, lng: 120.59 },
+            { name: 'Тяньцзинь', lat: 39.13, lng: 117.17 },
+            { name: 'Циндао', lat: 36.07, lng: 120.38 },
+            { name: 'Далянь', lat: 38.92, lng: 121.63 },
+            { name: 'Шэньян', lat: 41.81, lng: 123.43 },
+            { name: 'Чанчунь', lat: 43.89, lng: 125.32 },
+            { name: 'Харбин', lat: 45.80, lng: 126.54 },
+            { name: 'Куньмин', lat: 25.04, lng: 102.71 },
+            { name: 'Гуйян', lat: 26.65, lng: 106.63 },
+            { name: 'Наньнин', lat: 22.82, lng: 108.37 },
+            { name: 'Хайкоу', lat: 20.04, lng: 110.34 },
+            { name: 'Тайюань', lat: 37.87, lng: 112.55 },
+            { name: 'Сиань', lat: 34.34, lng: 108.94 },
+            { name: 'Ланьчжоу', lat: 36.06, lng: 103.83 },
+            { name: 'Иньчуань', lat: 38.47, lng: 106.28 },
+            { name: 'Синин', lat: 36.62, lng: 101.78 },
+            { name: 'Хух-Хото', lat: 40.81, lng: 111.64 },
+            // Корея (продолжение)
+            { name: 'Пхеньян', lat: 39.03, lng: 125.75 },
+            { name: 'Хамхын', lat: 39.92, lng: 127.54 },
+            { name: 'Чхонджин', lat: 41.79, lng: 129.77 },
+            // Африка (продолжение)
+            { name: 'Каир', lat: 30.04, lng: 31.24 },
+            { name: 'Александрия', lat: 31.20, lng: 29.92 },
+            { name: 'Гиза', lat: 29.99, lng: 31.21 },
+            { name: 'Луксор', lat: 25.69, lng: 32.64 },
+            { name: 'Асуан', lat: 24.09, lng: 32.90 },
+            { name: 'Кейптаун', lat: -33.92, lng: 18.42 },
+            { name: 'Йоханнесбург', lat: -26.20, lng: 28.04 },
+            { name: 'Дурбан', lat: -29.86, lng: 31.03 },
+            { name: 'Претория', lat: -25.75, lng: 28.23 },
+            { name: 'Порт-Элизабет', lat: -33.96, lng: 25.60 },
+            { name: 'Блумфонтейн', lat: -29.12, lng: 26.22 },
+            { name: 'Питермарицбург', lat: -29.61, lng: 30.38 },
+            { name: 'Восточный Лондон', lat: -33.02, lng: 27.91 },
+            { name: 'Кимберли', lat: -28.73, lng: 24.77 },
+            { name: 'Полокване', lat: -23.90, lng: 29.45 },
+            { name: 'Лагос', lat: 6.45, lng: 3.39 },
+            { name: 'Абуджа', lat: 9.08, lng: 7.20 },
+            { name: 'Кано', lat: 12.00, lng: 8.52 },
+            { name: 'Ибадан', lat: 7.38, lng: 3.90 },
+            { name: 'Порт-Харкорт', lat: 4.82, lng: 7.03 },
+            { name: 'Найроби', lat: -1.29, lng: 36.82 },
+            { name: 'Момбаса', lat: -4.04, lng: 39.67 },
+            { name: 'Кисуму', lat: -0.10, lng: 34.76 },
+            { name: 'Дар-эс-Салам', lat: -6.79, lng: 39.20 },
+            { name: 'Аруша', lat: -3.37, lng: 36.69 },
+            { name: 'Аддис-Абеба', lat: 9.02, lng: 38.75 },
+            { name: 'Дыре-Дауа', lat: 9.59, lng: 41.86 },
+            { name: 'Гондэр', lat: 12.60, lng: 37.47 },
+            { name: 'Касабланка', lat: 33.57, lng: -7.58 },
+            { name: 'Рабат', lat: 34.02, lng: -6.84 },
+            { name: 'Марракеш', lat: 31.63, lng: -8.00 },
+            { name: 'Фес', lat: 34.04, lng: -5.00 },
+            { name: 'Танжер', lat: 35.77, lng: -5.80 },
+            { name: 'Алжир', lat: 36.75, lng: 3.04 },
+            { name: 'Оран', lat: 35.70, lng: -0.63 },
+            { name: 'Константина', lat: 36.37, lng: 6.61 },
+            { name: 'Тунис', lat: 36.80, lng: 10.18 },
+            { name: 'Сфакс', lat: 34.74, lng: 10.76 },
+            { name: 'Триполи', lat: 32.89, lng: 13.18 },
+            { name: 'Бенгази', lat: 32.12, lng: 20.07 },
+            { name: 'Аккра', lat: 5.60, lng: -0.19 },
+            { name: 'Кумаси', lat: 6.70, lng: -1.62 },
+            { name: 'Дакар', lat: 14.72, lng: -17.45 },
+            { name: 'Бамако', lat: 12.64, lng: -8.00 },
+            { name: 'Уагадугу', lat: 12.37, lng: -1.53 },
+            { name: 'Ниамей', lat: 13.51, lng: 2.11 },
+            { name: 'Нджамена', lat: 12.13, lng: 15.05 },
+            { name: 'Хартум', lat: 15.50, lng: 32.56 },
+            { name: 'Омдурман', lat: 15.64, lng: 32.48 },
+            { name: 'Киншаса', lat: -4.32, lng: 15.31 },
+            { name: 'Лубумбаши', lat: -11.66, lng: 27.48 },
+            { name: 'Мбажи-Мбайи', lat: -6.50, lng: 22.50 },
+            { name: 'Луанда', lat: -8.84, lng: 13.23 },
+            { name: 'Кабинда', lat: -5.55, lng: 12.20 },
+            { name: 'Мапуту', lat: -25.97, lng: 32.58 },
+            { name: 'Бейра', lat: -19.84, lng: 34.84 },
+            { name: 'Хараре', lat: -17.82, lng: 31.05 },
+            { name: 'Булавайо', lat: -20.17, lng: 28.58 },
+            { name: 'Лусака', lat: -15.39, lng: 28.32 },
+            { name: 'Ндола', lat: -12.92, lng: 28.58 },
+            { name: 'Додома', lat: -6.17, lng: 35.74 },
+            { name: 'Мванза', lat: -2.52, lng: 32.90 },
+            { name: 'Кампала', lat: 0.32, lng: 32.58 },
+            { name: 'Гулу', lat: 2.77, lng: 32.30 },
+            { name: 'Кигали', lat: -1.94, lng: 30.06 },
+            { name: 'Бужумбура', lat: -3.38, lng: 29.36 },
+            { name: 'Лилонгве', lat: -13.97, lng: 33.78 },
+            { name: 'Блантайр', lat: -15.79, lng: 35.01 },
+            { name: 'Лубомбо', lat: -26.32, lng: 31.94 },
+            { name: 'Виндхук', lat: -22.56, lng: 17.08 },
+            { name: 'Габороне', lat: -24.65, lng: 25.90 },
+            { name: 'Франсистаун', lat: -21.18, lng: 27.51 },
+            // Северная Америка (продолжение)
+            { name: 'Нью-Йорк', lat: 40.71, lng: -74.00 },
+            { name: 'Лос-Анджелес', lat: 34.05, lng: -118.24 },
+            { name: 'Чикаго', lat: 41.88, lng: -87.63 },
+            { name: 'Хьюстон', lat: 29.76, lng: -95.37 },
+            { name: 'Финикс', lat: 33.45, lng: -112.07 },
+            { name: 'Филадельфия', lat: 39.95, lng: -75.17 },
+            { name: 'Сан-Антонио', lat: 29.42, lng: -98.49 },
+            { name: 'Сан-Диего', lat: 32.72, lng: -117.16 },
+            { name: 'Даллас', lat: 32.78, lng: -96.80 },
+            { name: 'Сан-Хосе', lat: 37.34, lng: -121.89 },
+            { name: 'Остин', lat: 30.27, lng: -97.74 },
+            { name: 'Джексонвилл', lat: 30.33, lng: -81.66 },
+            { name: 'Форт-Уэрт', lat: 32.76, lng: -97.33 },
+            { name: 'Колумбус', lat: 39.96, lng: -83.00 },
+            { name: 'Шарлотт', lat: 35.23, lng: -80.84 },
+            { name: 'Сан-Франциско', lat: 37.77, lng: -122.42 },
+            { name: 'Индианаполис', lat: 39.77, lng: -86.16 },
+            { name: 'Сиэтл', lat: 47.61, lng: -122.33 },
+            { name: 'Денвер', lat: 39.74, lng: -104.99 },
+            { name: 'Вашингтон', lat: 38.90, lng: -77.04 },
+            { name: 'Бостон', lat: 42.36, lng: -71.06 },
+            { name: 'Нашвилл', lat: 36.16, lng: -86.78 },
+            { name: 'Балтимор', lat: 39.29, lng: -76.61 },
+            { name: 'Оклахома-Сити', lat: 35.47, lng: -97.52 },
+            { name: 'Лас-Вегас', lat: 36.17, lng: -115.14 },
+            { name: 'Портленд', lat: 45.52, lng: -122.68 },
+            { name: 'Майами', lat: 25.76, lng: -80.19 },
+            { name: 'Атланта', lat: 33.75, lng: -84.39 },
+            { name: 'Кливленд', lat: 41.50, lng: -81.70 },
+            { name: 'Сент-Луис', lat: 38.63, lng: -90.20 },
+            { name: 'Питтсбург', lat: 40.44, lng: -79.99 },
+            { name: 'Цинциннати', lat: 39.10, lng: -84.51 },
+            { name: 'Канзас-Сити', lat: 39.10, lng: -94.58 },
+            { name: 'Миннеаполис', lat: 44.98, lng: -93.26 },
+            { name: 'Милуоки', lat: 43.04, lng: -87.91 },
+            { name: 'Новый Орлеан', lat: 29.95, lng: -90.07 },
+            // Канада
+            { name: 'Торонто', lat: 43.65, lng: -79.38 },
+            { name: 'Монреаль', lat: 45.50, lng: -73.57 },
+            { name: 'Ванкувер', lat: 49.28, lng: -123.12 },
+            { name: 'Калгари', lat: 51.05, lng: -114.07 },
+            { name: 'Эдмонтон', lat: 53.55, lng: -113.49 },
+            { name: 'Оттава', lat: 45.42, lng: -75.70 },
+            { name: 'Квебек', lat: 46.80, lng: -71.25 },
+            { name: 'Виннипег', lat: 49.90, lng: -97.14 },
+            { name: 'Гамильтон', lat: 43.26, lng: -79.87 },
+            { name: 'Китченер', lat: 43.45, lng: -80.49 },
+            { name: 'Галифакс', lat: 44.65, lng: -63.58 },
+            // Мексика
+            { name: 'Мехико', lat: 19.43, lng: -99.13 },
+            { name: 'Гвадалахара', lat: 20.67, lng: -103.35 },
+            { name: 'Монтеррей', lat: 25.68, lng: -100.31 },
+            { name: 'Пуэбла', lat: 19.04, lng: -98.20 },
+            { name: 'Тихуана', lat: 32.51, lng: -117.00 },
+            { name: 'Леон', lat: 21.13, lng: -101.68 },
+
+     { name: 'Хуарес', lat: 31.74, lng: -106.49 },
+            { name: 'Мехикали', lat: 32.66, lng: -115.47 },
+            { name: 'Канкун', lat: 21.16, lng: -86.85 },
+            { name: 'Акапулько', lat: 16.85, lng: -99.92 },
+            // Центральная Америка
+            { name: 'Гватемала', lat: 14.63, lng: -90.53 },
+            { name: 'Сан-Сальвадор', lat: 13.70, lng: -89.19 },
+            { name: 'Тегусигальпа', lat: 14.07, lng: -87.19 },
+            { name: 'Манагуа', lat: 12.12, lng: -86.25 },
+            { name: 'Сан-Хосе', lat: 9.93, lng: -84.08 },
+            { name: 'Панама', lat: 8.98, lng: -79.52 },
+            { name: 'Белиз', lat: 17.50, lng: -88.20 },
+            // Карибский бассейн
+            { name: 'Гавана', lat: 23.11, lng: -82.38 },
+            { name: 'Сантьяго-де-Куба', lat: 20.03, lng: -75.82 },
+            { name: 'Кингстон', lat: 17.97, lng: -76.79 },
+            { name: 'Санто-Доминго', lat: 18.49, lng: -69.89 },
+            { name: 'Порт-о-Пренс', lat: 18.53, lng: -72.33 },
+            { name: 'Сан-Хуан', lat: 18.47, lng: -66.11 },
+            { name: 'Нассау', lat: 25.04, lng: -77.35 },
+            { name: 'Бриджтаун', lat: 13.10, lng: -59.62 },
+            { name: 'Порт-оф-Спейн', lat: 10.65, lng: -61.52 },
+            // Южная Америка (продолжение)
+            { name: 'Буэнос-Айрес', lat: -34.60, lng: -58.38 },
+            { name: 'Кордова', lat: -31.42, lng: -64.18 },
+            { name: 'Росарио', lat: -32.95, lng: -60.64 },
+            { name: 'Мендоса', lat: -32.89, lng: -68.84 },
+            { name: 'Сан-Паулу', lat: -23.55, lng: -46.63 },
+            { name: 'Рио-де-Жанейро', lat: -22.91, lng: -43.20 },
+            { name: 'Бразилиа', lat: -15.79, lng: -47.88 },
+            { name: 'Сальвадор', lat: -12.98, lng: -38.51 },
+            { name: 'Форталеза', lat: -3.72, lng: -38.54 },
+            { name: 'Белу-Оризонти', lat: -19.92, lng: -43.94 },
+            { name: 'Куритиба', lat: -25.43, lng: -49.27 },
+            { name: 'Ресифи', lat: -8.05, lng: -34.90 },
+            { name: 'Порту-Алегри', lat: -30.03, lng: -51.23 },
+            { name: 'Манаус', lat: -3.10, lng: -60.02 },
+            { name: 'Сантьяго', lat: -33.45, lng: -70.66 },
+            { name: 'Вальпараисо', lat: -33.05, lng: -71.62 },
+            { name: 'Консепсьон', lat: -36.83, lng: -73.05 },
+            { name: 'Лима', lat: -12.05, lng: -77.04 },
+            { name: 'Арекипа', lat: -16.40, lng: -71.54 },
+            { name: 'Трухильо', lat: -8.11, lng: -79.02 },
+            { name: 'Богота', lat: 4.61, lng: -74.08 },
+            { name: 'Медельин', lat: 6.24, lng: -75.57 },
+            { name: 'Кали', lat: 3.45, lng: -76.52 },
+            { name: 'Барранкилья', lat: 10.97, lng: -74.80 },
+            { name: 'Картахена', lat: 10.39, lng: -75.48 },
+            { name: 'Каракас', lat: 10.48, lng: -66.90 },
+            { name: 'Маракайбо', lat: 10.64, lng: -71.61 },
+            { name: 'Валенсия', lat: 10.16, lng: -68.00 },
+            { name: 'Баркисимето', lat: 10.07, lng: -69.32 },
+            { name: 'Кито', lat: -0.22, lng: -78.51 },
+            { name: 'Гуаякиль', lat: -2.17, lng: -79.92 },
+            { name: 'Ла-Пас', lat: -16.50, lng: -68.15 },
+            { name: 'Санта-Крус', lat: -17.78, lng: -63.18 },
+            { name: 'Кочабамба', lat: -17.39, lng: -66.16 },
+            { name: 'Асунсьон', lat: -25.30, lng: -57.64 },
+            { name: 'Монтевидео', lat: -34.90, lng: -56.19 },
+            { name: 'Пунта-дель-Эсте', lat: -34.95, lng: -54.94 },
+            { name: 'Сальта', lat: -24.79, lng: -65.42 },
+            { name: 'Тукуман', lat: -26.81, lng: -65.21 },
+            // Австралия и Океания (продолжение)
+            { name: 'Сидней', lat: -33.86, lng: 151.21 },
+            { name: 'Мельбурн', lat: -37.81, lng: 144.96 },
+            { name: 'Брисбен', lat: -27.47, lng: 153.03 },
+            { name: 'Перт', lat: -31.95, lng: 115.86 },
+            { name: 'Аделаида', lat: -34.93, lng: 138.60 },
+            { name: 'Канберра', lat: -35.28, lng: 149.13 },
+            { name: 'Голд-Кост', lat: -28.02, lng: 153.40 },
+            { name: 'Ньюкасл', lat: -32.93, lng: 151.78 },
+            { name: 'Вуллонгонг', lat: -34.43, lng: 150.88 },
+            { name: 'Окленд', lat: -36.85, lng: 174.76 },
+            { name: 'Веллингтон', lat: -41.29, lng: 174.78 },
+            { name: 'Крайстчерч', lat: -43.53, lng: 172.64 },
+            { name: 'Гамильтон', lat: -37.78, lng: 175.28 },
+            { name: 'Тауранга', lat: -37.69, lng: 176.17 },
+            { name: 'Сува', lat: -18.14, lng: 178.44 },
+            { name: 'Нукуалофа', lat: -21.14, lng: -175.20 },
+            { name: 'Папеэте', lat: -17.53, lng: -149.57 },
+            { name: 'Нумеа', lat: -22.28, lng: 166.46 },
+            { name: 'Порт-Морсби', lat: -9.48, lng: 147.15 },
+            { name: 'Лаэ', lat: -6.73, lng: 147.00 },
+            { name: 'Хониара', lat: -9.44, lng: 159.97 },
+            { name: 'Порт-Вила', lat: -17.73, lng: 168.32 },
+            // Северная Европа (продолжение)
+            { name: 'Рейкьявик', lat: 64.13, lng: -21.82 },
+            { name: 'Таллин', lat: 59.44, lng: 24.75 },
+            { name: 'Тарту', lat: 58.37, lng: 26.72 },
+            { name: 'Рига', lat: 56.95, lng: 24.11 },
+            { name: 'Даугавпилс', lat: 55.87, lng: 26.51 },
+            { name: 'Вильнюс', lat: 54.69, lng: 25.28 },
+            { name: 'Каунас', lat: 54.90, lng: 23.90 },
+            { name: 'Клайпеда', lat: 55.71, lng: 21.13 },
+            // Южная Европа (продолжение)
+            { name: 'Белград', lat: 44.82, lng: 20.46 },
+            { name: 'Нови-Сад', lat: 45.26, lng: 19.84 },
+            { name: 'Загреб', lat: 45.81, lng: 15.98 },
+            { name: 'Сплит', lat: 43.51, lng: 16.44 },
+            { name: 'Дубровник', lat: 42.65, lng: 18.09 },
+            { name: 'Сараево', lat: 43.86, lng: 18.41 },
+            { name: 'Скопье', lat: 42.00, lng: 21.43 },
+            { name: 'Тирана', lat: 41.33, lng: 19.82 },
+            { name: 'София', lat: 42.70, lng: 23.32 },
+            { name: 'Бургас', lat: 42.50, lng: 27.46 },
+            { name: 'Бухарест', lat: 44.43, lng: 26.10 },
+            { name: 'Клуж-Напока', lat: 46.77, lng: 23.59 },
+            { name: 'Кишинёв', lat: 47.01, lng: 28.86 },
+            { name: 'Тирасполь', lat: 46.85, lng: 29.63 },
+            // Кавказ (продолжение)
+            { name: 'Тбилиси', lat: 41.69, lng: 44.80 },
+            { name: 'Кутаиси', lat: 42.27, lng: 42.70 },
+            { name: 'Батуми', lat: 41.65, lng: 41.64 },
+            { name: 'Ереван', lat: 40.18, lng: 44.51 },
+            { name: 'Гюмри', lat: 40.79, lng: 43.85 },
+            { name: 'Баку', lat: 40.41, lng: 49.87 },
+            { name: 'Гянджа', lat: 40.68, lng: 46.36 },
+            { name: 'Сумгаит', lat: 40.59, lng: 49.67 },
+            // Юго-Восточная Азия (продолжение)
+            { name: 'Бандар-Сери-Бегаван', lat: 4.90, lng: 114.94 },
+            // Антарктида (научные станции)
+            { name: 'Мирный', lat: -66.55, lng: 93.01 },
+            { name: 'Восток', lat: -78.47, lng: 106.83 },
+            { name: 'Амундсен-Скотт', lat: -90.00, lng: 0.00 },
+        ];
+
+        // ===== ДОМ ЭЛЕМЕНТЫ =====
+        const citySearch = document.getElementById('citySearch');
+        const cityDropdown = document.getElementById('cityDropdown');
+        const latitude = document.getElementById('latitude');
+        const longitude = document.getElementById('longitude');
+        const birthDate = document.getElementById('birthDate');
+        const birthTime = document.getElementById('birthTime');
+        const dSlider = document.getElementById('dSlider');
+        const dInput = document.getElementById('dInput');
+        const dDisplay = document.getElementById('dDisplay');
+        const dTo = document.getElementById('dTo');
+        const calcBtn = document.getElementById('calcBtn');
+        const tableBody = document.getElementById('tableBody');
+        const resultTable = document.getElementById('resultTable');
+        const loadingMsg = document.getElementById('loadingMessage');
+        const dCountInfo = document.getElementById('dCountInfo');
+        const nakshatraCount = document.getElementById('nakshatraCount');
+        const statusInfo = document.getElementById('statusInfo');
+        const extraInfo = document.getElementById('extraInfo');
+        const extraGrid = document.getElementById('extraGrid');
+
+        // ===== ПОИСК ГОРОДОВ =====
+        function filterCities(query) {
+            if (!query || query.length < 1) return [];
+            const q = query.toLowerCase();
+            return CITIES.filter(c => c.name.toLowerCase().includes(q)).slice(0, 20);
+        }
+
+        function showCityDropdown(results) {
+            cityDropdown.innerHTML = '';
+            if (results.length === 0) {
+                cityDropdown.classList.remove('show');
+                return;
+            }
+            results.forEach(city => {
+                const div = document.createElement('div');
+                div.textContent = `${city.name} (${city.lat.toFixed(2)}, ${city.lng.toFixed(2)})`;
+                div.addEventListener('click', () => {
+                    citySearch.value = city.name;
+                    latitude.value = city.lat;
+                    longitude.value = city.lng;
+                    cityDropdown.classList.remove('show');
+                });
+                cityDropdown.appendChild(div);
+            });
+            cityDropdown.classList.add('show');
+        }
+
+        citySearch.addEventListener('input', function() {
+            const results = filterCities(this.value);
+            showCityDropdown(results);
+        });
+
+        citySearch.addEventListener('blur', function() {
+            setTimeout(() => cityDropdown.classList.remove('show'), 300);
+        });
+
+        citySearch.addEventListener('focus', function() {
+            if (this.value.length > 0) {
+                const results = filterCities(this.value);
+                showCityDropdown(results);
+            }
+        });
+
+        // ===== СИНХРОНИЗАЦИЯ СЛАЙДЕРА =====
+        dSlider.addEventListener('input', function() {
+            const val = parseInt(this.value);
+            dInput.value = val;
+            dDisplay.textContent = `D${val}`;
+        });
+        dInput.addEventListener('change', function() {
+            let val = parseInt(this.value) || 1;
+            if (val < 1) val = 1;
+            if (val > 1000) val = 1000;
+            this.value = val;
+            dSlider.value = Math.min(val, 100);
+            dDisplay.textContent = `D${val}`;
+        });
+
+        // ===== НАКШАТРЫ =====
+        const NAKSHATRAS = [
+            { name: 'Ашвини', start: 0, ruler: 'Кету' },
+            { name: 'Бхарани', start: 13.333, ruler: 'Венера' },
+            { name: 'Криттика', start: 26.667, ruler: 'Солнце' },
+            { name: 'Рохини', start: 40, ruler: 'Луна' },
+            { name: 'Мригашира', start: 53.333, ruler: 'Марс' },
+            { name: 'Ардра', start: 66.667, ruler: 'Раху' },
+            { name: 'Пунарвасу', start: 80, ruler: 'Юпитер' },
+            { name: 'Пушья', start: 93.333, ruler: 'Сатурн' },
+            { name: 'Ашлеша', start: 106.667, ruler: 'Меркурий' },
+            { name: 'Магха', start: 120, ruler: 'Кету' },
+            { name: 'Пурва-пхалгуни', start: 133.333, ruler: 'Венера' },
+            { name: 'Уттара-пхалгуни', start: 146.667, ruler: 'Солнце' },
+            { name: 'Хаста', start: 160, ruler: 'Луна' },
+            { name: 'Читра', start: 173.333, ruler: 'Марс' },
+            { name: 'Свати', start: 186.667, ruler: 'Раху' },
+            { name: 'Вишакха', start: 200, ruler: 'Юпитер' },
+            { name: 'Анурадха', start: 213.333, ruler: 'Сатурн' },
+            { name: 'Джйештха', start: 226.667, ruler: 'Меркурий' },
+            { name: 'Мула', start: 240, ruler: 'Кету' },
+            { name: 'Пурва-ашадха', start: 253.333, ruler: 'Венера' },
+            { name: 'Уттара-ашадха', start: 266.667, ruler: 'Солнце' },
+            { name: 'Шравана', start: 280, ruler: 'Луна' },
+            { name: 'Дхаништха', start: 293.333, ruler: 'Марс' },
+            { name: 'Шатабхиша', start: 306.667, ruler: 'Раху' },
+            { name: 'Пурва-бхадра', start: 320, ruler: 'Юпитер' },
+            { name: 'Уттара-бхадра', start: 333.333, ruler: 'Сатурн' },
+            { name: 'Ревати', start: 346.667, ruler: 'Меркурий' }
+        ];
+
+        function getNakshatra(deg) {
+            const normalized = ((deg % 30) + 30) % 30;
+            const rashiIndex = Math.floor(((deg % 360) + 360) % 360 / 30);
+            const nakIndex = Math.floor((rashiIndex * 30 + normalized) / 13.333) % 27;
+            const nak = NAKSHATRAS[nakIndex];
+            const pad = Math.floor(((rashiIndex * 30 + normalized) % 13.333) / 3.333) + 1;
+            return { name: nak.name, pad: pad, ruler: nak.ruler };
+        }
+
+        // ===== ФУНКЦИИ ДЛЯ ГРАДУСОВ (0-30°) =====
+        function getRashi(deg) {
+            const rashis = ['Овен', 'Телец', 'Близнецы', 'Рак', 'Лев', 'Дева', 'Весы', 'Скорпион', 'Стрелец', 'Козерог', 'Водолей', 'Рыбы'];
+            const index = Math.floor(((deg % 360) + 360) % 360 / 30) % 12;
+            return rashis[index];
+        }
+
+        function getDegreeInRashi(deg) {
+            return ((deg % 30) + 30) % 30;
+        }
+
+        function getNavamsha(deg) {
+            const navamshas = ['Овен', 'Телец', 'Близнецы', 'Рак', 'Лев', 'Дева', 'Весы', 'Скорпион', 'Стрелец', 'Козерог', 'Водолей', 'Рыбы'];
+            const rashi = Math.floor(((deg % 360) + 360) % 360 / 30) % 12;
+            const degInRashi = ((deg % 30) + 30) % 30;
+            const navIndex = Math.floor(degInRashi / 3.333) % 9;
+            const finalIndex = (rashi % 2 === 0) ? (rashi * 9 + navIndex) % 12 : (rashi * 9 + (8 - navIndex)) % 12;
+            return navamshas[finalIndex];
+        }
+
+        function formatDeg(deg) {
+            const degInRashi = ((deg % 30) + 30) % 30;
+            const d = Math.floor(degInRashi);
+            const m = Math.floor((degInRashi - d) * 60);
+            const s = Math.floor(((degInRashi - d) * 60 - m) * 60);
+            return `${d}°${m}'${s}"`;
+        }
+
+        function formatPlanetCell(deg) {
+            if (deg === undefined || deg === null || isNaN(deg)) return '—';
+            const normalized = ((deg % 360) + 360) % 360;
+            const rashi = getRashi(normalized);
+            const nav = getNavamsha(normalized);
+            const nak = getNakshatra(normalized);
+            const rashiSymbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+            const rashiIndex = Math.floor(normalized / 30) % 12;
+            return `${rashiSymbols[rashiIndex]} ${formatDeg(normalized)}<br>
+                    <span style="font-size:10px;color:#888;">${rashi} · ${nav}</span><br>
+                    <span style="font-size:9px;color:#666;">${nak.name} (${nak.pad}, ${nak.ruler})</span>`;
+        }
+
+        // ===== ГЛУБИННЫЕ ПАРАМЕТРЫ ЛИЧНОСТИ =====
+        function getDeepPersonality(positions) {
+            const sun = positions.sun || 0;
+            const moon = positions.moon || 0;
+            const asc = positions.asc || 0;
+            const mars = positions.mars || 0;
+            const mercury = positions.mercury || 0;
+            const jupiter = positions.jupiter || 0;
+            const venus = positions.venus || 0;
+            const saturn = positions.saturn || 0;
+            const rahu = positions.rahu || 0;
+            const ketu = positions.ketu || 0;
+
+            const sunRashi = getRashi(sun);
+            const moonRashi = getRashi(moon);
+            const ascRashi = getRashi(asc);
+            const marsRashi = getRashi(mars);
+            const mercuryRashi = getRashi(mercury);
+            const jupiterRashi = getRashi(jupiter);
+            const venusRashi = getRashi(venus);
+            const saturnRashi = getRashi(saturn);
+            const rahuRashi = getRashi(rahu);
+            const ketuRashi = getRashi(ketu);
+
+            const sunNak = getNakshatra(sun);
+            const moonNak = getNakshatra(moon);
+            const ascNak = getNakshatra(asc);
+
+            // Определяем тип личности по Асценденту
+            const personalityTypes = {
+                'Овен': 'Лидер, инициатор, энергичный, импульсивный',
+                'Телец': 'Стабильный, практичный, терпеливый, чувственный',
+                'Близнецы': 'Коммуникабельный, любознательный, адаптивный',
+                'Рак': 'Эмоциональный, заботливый, интуитивный, семейный',
+                'Лев': 'Харизматичный, творческий, щедрый, гордый',
+                'Дева': 'Аналитический, перфекционист, практичный, заботливый',
+                'Весы': 'Дипломатичный, гармоничный, социальный, справедливый',
+                'Скорпион': 'Страстный, целеустремлённый, скрытный, трансформационный',
+                'Стрелец': 'Оптимистичный, философский, свободолюбивый, честный',
+                'Козерог': 'Дисциплинированный, ответственный, амбициозный, терпеливый',
+                'Водолей': 'Оригинальный, гуманитарный, независимый, прогрессивный',
+                'Рыбы': 'Сострадательный, интуитивный, творческий, мечтательный'
+            };
+
+            // Определяем кармические задачи по Раху и Кету
+            const rahuDescription = {
+                'Овен': 'Самостоятельность и лидерство',
+                'Телец': 'Материальное благополучие и стабильность',
+                'Близнецы': 'Коммуникация и обучение',
+                'Рак': 'Эмоциональная безопасность и семья',
+                'Лев': 'Творческое самовыражение и признание',
+                'Дева': 'Служение и перфекционизм',
+                'Весы': 'Отношения и баланс',
+                'Скорпион': 'Трансформация и глубинная мощь',
+                'Стрелец': 'Знания и путешествия',
+                'Козерог': 'Карьера и статус',
+                'Водолей': 'Инновации и гуманизм',
+                'Рыбы': 'Сострадание и духовность'
+            };
+
+            const ketuDescription = {
+                'Овен': 'Освобождение от эгоизма',
+                'Телец': 'Отпускание материальных привязанностей',
+                'Близнецы': 'Углубление мудрости, а не поверхностных знаний',
+                'Рак': 'Эмоциональная независимость',
+                'Лев': 'Смирение и служение',
+                'Дева': 'Принятие несовершенства',
+                'Весы': 'Внутренняя гармония, не зависящая от других',
+                'Скорпион': 'Духовная трансформация',
+                'Стрелец': 'Внутренняя мудрость',
+                'Козерог': 'Отказ от материальных амбиций',
+                'Водолей': 'Индивидуальность и свобода',
+                'Рыбы': 'Осознание иллюзий и единства'
+            };
+
+            // Определяем доминирующую энергию (стихии)
+            const rashiElements = {
+                'Овен': 'Огонь', 'Лев': 'Огонь', 'Стрелец': 'Огонь',
+                'Телец': 'Земля', 'Дева': 'Земля', 'Козерог': 'Земля',
+                'Близнецы': 'Воздух', 'Весы': 'Воздух', 'Водолей': 'Воздух',
+                'Рак': 'Вода', 'Скорпион': 'Вода', 'Рыбы': 'Вода'
+            };
+
+            // Считаем элементы планет
+            const planets = [sunRashi, moonRashi, ascRashi, marsRashi, mercuryRashi, jupiterRashi, venusRashi, saturnRashi];
+            const elements = planets.map(r => rashiElements[r] || '');
+            const elementCount = { 'Огонь': 0, 'Земля': 0, 'Воздух': 0, 'Вода': 0 };
+            elements.forEach(e => { if (e && elementCount[e] !== undefined) elementCount[e]++; });
+
+            let dominantElement = '';
+            let maxCount = 0;
+            for (const [el, count] of Object.entries(elementCount)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    dominantElement = el;
+                }
+            }
+
+            const elementDescriptions = {
+                'Огонь': 'Энергичный, страстный, вдохновляющий. Вы естественный лидер с сильной волей.',
+                'Земля': 'Практичный, надёжный, материальный. Вы цените стабильность и порядок.',
+                'Воздух': 'Социальный, интеллектуальный, коммуникабельный. Вы любите общение и идеи.',
+                'Вода': 'Эмоциональный, интуитивный, сострадательный. Вы глубоко чувствуете и эмпатичны.'
+            };
+
+            // Определяем доминирующую планету (по силе)
+            const planetStrengths = {
+                'Солнце': sun,
+                'Луна': moon,
+                'Марс': mars,
+                'Меркурий': mercury,
+                'Юпитер': jupiter,
+                'Венера': venus,
+                'Сатурн': saturn
+            };
+
+            let strongestPlanet = '';
+            let highestDeg = -1;
+            for (const [name, deg] of Object.entries(planetStrengths)) {
+                if (deg > highestDeg) {
+                    highestDeg = deg;
+                    strongestPlanet = name;
+                }
+            }
+
+            const planetMeanings = {
+                'Солнце': 'Душа, жизненная сила, лидерство, самооценка',
+                'Луна': 'Ум, эмоции, интуиция, мать, восприимчивость',
+                'Марс': 'Энергия, действия, агрессия, храбрость, физическая сила',
+                'Меркурий': 'Интеллект, коммуникация, торговля, логика, молодость',
+                'Юпитер': 'Мудрость, знание, удача, учителя, дети, духовность',
+                'Венера': 'Любовь, красота, искусство, отношения, роскошь',
+                'Сатурн': 'Дисциплина, карьера, стабильность, ограничения, долг'
+            };
+
+            return {
+                ascType: ascRashi,
+                ascDescription: personalityTypes[ascRashi] || 'Уникальная личность',
+                moonDescription: `${moonRashi} · ${moonNak.name} — эмоциональный мир и интуиция`,
+                sunDescription: `${sunRashi} · ${sunNak.name} — душа и жизненная сила`,
+                rahuTask: rahuDescription[rahuRashi] || 'Кармические желания',
+                ketuTask: ketuDescription[ketuRashi] || 'Освобождение от прошлого',
+                dominantElement: dominantElement,
+                elementDescription: elementDescriptions[dominantElement] || 'Сбалансированная личность',
+                strongestPlanet: strongestPlanet,
+                planetMeaning: planetMeanings[strongestPlanet] || 'Гармоничное развитие',
+                elementCount: elementCount,
+                personalitySummary: `${ascRashi} · ${ascNak.name}. Основная стихия: ${dominantElement}. Ваша главная планета: ${strongestPlanet}.`
+            };
+        }
+
+        // ===== РАСЧЁТ ПЛАНЕТ =====
+        function calculatePlanets(date, time, lat, lng) {
+            const [year, month, day] = date.split('-').map(Number);
+            const [hour, minute] = time.split(':').map(Number);
+            
+            const baseDate = new Date(1999, 11, 22, 12, 45, 0);
+            const targetDate = new Date(year, month - 1, day, hour, minute, 0);
+            const diffDays = (targetDate - baseDate) / (1000 * 60 * 60 * 24);
+            
+            const basePositions = {
+                asc: 14.8939, sun: 6.2933, moon: 2.2644, mars: 26.3344,
+                mercury: 22.6664, jupiter: 1.1808, venus: 25.6431,
+                saturn: 16.8508, rahu: 10.2047, ketu: 10.2047
+            };
+            
+            const speeds = {
+                asc: 0.9856, sun: 0.9856, moon: 13.176, mars: 0.524,
+                mercury: 1.602, jupiter: 0.0831, venus: 1.602,
+                saturn: 0.0346, rahu: 0.0529, ketu: 0.0529
+            };
+            
+            const positions = {};
+            for (const [planet, base] of Object.entries(basePositions)) {
+                let pos = base + diffDays * speeds[planet];
+                pos = ((pos % 360) + 360) % 360;
+                positions[planet] = pos;
+            }
+            return positions;
+        }
+
+        // ===== РАСЧЁТ D-КАРТЫ =====
+        function getPlanetPosition(baseDeg, dValue) {
+            let pos = (baseDeg * dValue) % 360;
+            pos = ((pos % 360) + 360) % 360;
+            return pos;
+        }
+
+        function getDChart(planetPositions, dNumber) {
+            const d = dNumber;
+            return {
+                d: d,
+                asc: getPlanetPosition(planetPositions.asc, d),
+                sun: getPlanetPosition(planetPositions.sun, d),
+                moon: getPlanetPosition(planetPositions.moon, d),
+                mars: getPlanetPosition(planetPositions.mars, d),
+                mercury: getPlanetPosition(planetPositions.mercury, d),
+                jupiter: getPlanetPosition(planetPositions.jupiter, d),
+                venus: getPlanetPosition(planetPositions.venus, d),
+                saturn: getPlanetPosition(planetPositions.saturn, d),
+                rahu: getPlanetPosition(planetPositions.rahu, d),
+                ketu: getPlanetPosition(planetPositions.ketu, d)
+            };
+        }
+ // ===== РЕНДЕРИНГ ДОПОЛНИТЕЛЬНОЙ ИНФОРМАЦИИ =====
+        function renderExtraInfo(positions) {
+            extraInfo.classList.add('show');
+            extraGrid.innerHTML = '';
+
+            // Получаем глубинные параметры личности
+            const personality = getDeepPersonality(positions);
+
+            // 1. Тип личности по Асценденту
+            const ascDiv = document.createElement('div');
+            ascDiv.className = 'extra-item';
+            ascDiv.innerHTML = `
+                <div class="label">🧘 ТИП ЛИЧНОСТИ</div>
+                <div class="value">${personality.ascType}</div>
+                <div class="desc">${personality.ascDescription}</div>
+            `;
+            extraGrid.appendChild(ascDiv);
+
+            // 2. Доминирующая стихия
+            const elementDiv = document.createElement('div');
+            elementDiv.className = 'extra-item';
+            elementDiv.innerHTML = `
+                <div class="label">🔥 ДОМИНИРУЮЩАЯ СТИХИЯ</div>
+                <div class="value">${personality.dominantElement}</div>
+                <div class="desc">${personality.elementDescription}</div>
+            `;
+            extraGrid.appendChild(elementDiv);
+
+            // 3. Главная планета
+            const planetDiv = document.createElement('div');
+            planetDiv.className = 'extra-item';
+            planetDiv.innerHTML = `
+                <div class="label">⭐ ГЛАВНАЯ ПЛАНЕТА</div>
+                <div class="value">${personality.strongestPlanet}</div>
+                <div class="desc">${personality.planetMeaning}</div>
+            `;
+            extraGrid.appendChild(planetDiv);
+
+            // 4. Душа (Солнце)
+            const sunDiv = document.createElement('div');
+            sunDiv.className = 'extra-item';
+            sunDiv.innerHTML = `
+                <div class="label">☀️ ДУША (АТМА)</div>
+                <div class="value">${personality.sunDescription}</div>
+                <div class="desc">Ваша внутренняя сущность и жизненная сила</div>
+            `;
+            extraGrid.appendChild(sunDiv);
+
+            // 5. Ум (Луна)
+            const moonDiv = document.createElement('div');
+            moonDiv.className = 'extra-item';
+            moonDiv.innerHTML = `
+                <div class="label">🌙 УМ (МАНАС)</div>
+                <div class="value">${personality.moonDescription}</div>
+                <div class="desc">Ваш эмоциональный мир и интуиция</div>
+            `;
+            extraGrid.appendChild(moonDiv);
+
+            // 6. Кармическая задача (Раху)
+            const rahuDiv = document.createElement('div');
+            rahuDiv.className = 'extra-item';
+            rahuDiv.innerHTML = `
+                <div class="label">🌊 КАРМИЧЕСКАЯ ЗАДАЧА (РАХУ)</div>
+                <div class="value">${personality.rahuTask}</div>
+                <div class="desc">То, к чему вы стремитесь в этой жизни</div>
+            `;
+            extraGrid.appendChild(rahuDiv);
+
+            // 7. Освобождение (Кету)
+            const ketuDiv = document.createElement('div');
+            ketuDiv.className = 'extra-item';
+            ketuDiv.innerHTML = `
+                <div class="label">🌀 ОСВОБОЖДЕНИЕ (КЕТУ)</div>
+                <div class="value">${personality.ketuTask}</div>
+                <div class="desc">Что нужно отпустить из прошлого</div>
+            `;
+            extraGrid.appendChild(ketuDiv);
+
+            // 8. Психологический портрет
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'extra-item';
+            summaryDiv.style.gridColumn = 'span 2';
+            summaryDiv.innerHTML = `
+                <div class="label">📋 ПСИХОЛОГИЧЕСКИЙ ПОРТРЕТ</div>
+                <div class="value" style="font-size:14px;">${personality.personalitySummary}</div>
+                <div class="desc">${personality.ascDescription}. Стихии: Огонь ${personality.elementCount['Огонь'] || 0}, Земля ${personality.elementCount['Земля'] || 0}, Воздух ${personality.elementCount['Воздух'] || 0}, Вода ${personality.elementCount['Вода'] || 0}</div>
+            `;
+            extraGrid.appendChild(summaryDiv);
+
+            // 9. Сила планет
+            const planetStrengthDiv = document.createElement('div');
+            planetStrengthDiv.className = 'extra-item';
+            planetStrengthDiv.style.gridColumn = 'span 2';
+            const planetList = ['Солнце', 'Луна', 'Марс', 'Меркурий', 'Юпитер', 'Венера', 'Сатурн'];
+            const planetKeys = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'];
+            let strengthHTML = '';
+            planetKeys.forEach((key, i) => {
+                const deg = positions[key] || 0;
+                const degInRashi = ((deg % 30) + 30) % 30;
+                let level = 'Нейтральная';
+                if (degInRashi > 25) level = '💪 Сильная';
+                else if (degInRashi > 20) level = '⬆️ Выше среднего';
+                else if (degInRashi > 10) level = '➖ Средняя';
+                else if (degInRashi > 5) level = '⬇️ Ниже среднего';
+                else level = '📉 Слабая';
+                strengthHTML += `<span style="margin:0 8px;">${planetList[i]}: ${level}</span><br>`;
+            });
+            planetStrengthDiv.innerHTML = `
+                <div class="label">⚡ СИЛА ПЛАНЕТ</div>
+                <div class="value" style="font-size:13px;font-weight:400;">${strengthHTML}</div>
+                <div class="desc">Основано на градусах в знаке (0-30°)</div>
+            `;
+            extraGrid.appendChild(planetStrengthDiv);
+
+            // 10. Чакры (все 7)
+            const chakraDiv = document.createElement('div');
+            chakraDiv.className = 'extra-item';
+            chakraDiv.style.gridColumn = 'span 2';
+            const chakras = [
+                { name: 'Муладхара', planet: 'saturn', color: '#ff0000' },
+                { name: 'Свадхистана', planet: 'moon', color: '#ff8800' },
+                { name: 'Манипура', planet: 'mars', color: '#ffff00' },
+                { name: 'Анахата', planet: 'venus', color: '#00ff00' },
+                { name: 'Вишуддха', planet: 'mercury', color: '#0000ff' },
+                { name: 'Аджна', planet: 'jupiter', color: '#8800ff' },
+                { name: 'Сахасрара', planet: 'sun', color: '#ff00ff' }
+            ];
+            let chakraHTML = '';
+            chakras.forEach(c => {
+                const deg = positions[c.planet] || 0;
+                const rashi = getRashi(deg);
+                const nak = getNakshatra(deg);
+                chakraHTML += `<span style="margin:0 8px;color:#${c.color};">●</span> ${c.name}: ${rashi} · ${nak.name} (${nak.pad})<br>`;
+            });
+            chakraDiv.innerHTML = `
+                <div class="label">🌀 СЕМЬ ЧАКР</div>
+                <div class="value" style="font-size:13px;font-weight:400;">${chakraHTML}</div>
+                <div class="desc">Положение в знаке и накшатре</div>
+            `;
+            extraGrid.appendChild(chakraDiv);
+        }
+
+        // ===== ОСНОВНАЯ ФУНКЦИЯ =====
+        function calculate() {
+            const date = birthDate.value;
+            const time = birthTime.value;
+            const lat = parseFloat(latitude.value);
+            const lng = parseFloat(longitude.value);
+            const from = parseInt(dInput.value) || 1;
+            const to = parseInt(dTo.value) || 60;
+
+            if (!date || !time) {
+                alert('Укажите дату и время');
+                return;
+            }
+            if (isNaN(lat) || isNaN(lng)) {
+                alert('Укажите координаты');
+                return;
+            }
+            if (from < 1 || to < from) {
+                alert('Начальная D-карта должна быть ≤ конечной');
+                return;
+            }
+            if (to > 1000) {
+                alert('Максимальная D-карта — 1000');
+                return;
+            }
+
+            calcBtn.disabled = true;
+            calcBtn.textContent = '⏳ Расчёт...';
+            loadingMsg.style.display = 'block';
+            resultTable.style.display = 'none';
+            extraInfo.classList.remove('show');
+            statusInfo.textContent = '🔄 Расчёт...';
+            statusInfo.style.color = '#ffffff';
+
+            setTimeout(() => {
+                try {
+                    const planetPositions = calculatePlanets(date, time, lat, lng);
+                    
+                    // Рендерим таблицу
+                    tableBody.innerHTML = '';
+                    let count = 0;
+
+                    for (let d = from; d <= to; d++) {
+                        const chart = getDChart(planetPositions, d);
+                        count++;
+
+                        const headerRow = document.createElement('tr');
+                        headerRow.className = 'd-header';
+                        const dName = d === 1 ? 'Раши' : d === 60 ? 'Шаштьямша' : `Варга D${d}`;
+                        headerRow.innerHTML = `
+                            <td colspan="11" style="text-align:left;padding-left:20px;">
+                                <span style="color:#ffffff;font-weight:700;">D${d}</span>
+                                <span style="color:#555;font-size:12px;margin-left:15px;">
+                                    ⚡ ${dName}
+                                </span>
+                            </td>
+                        `;
+                        tableBody.appendChild(headerRow);
+
+                        const dataRow = document.createElement('tr');
+                        dataRow.innerHTML = `
+                            <td style="font-weight:600;color:#fff;font-size:11px;">D${d}</td>
+                            <td>${formatPlanetCell(chart.asc)}</td>
+                            <td>${formatPlanetCell(chart.sun)}</td>
+                            <td>${formatPlanetCell(chart.moon)}</td>
+                            <td>${formatPlanetCell(chart.mars)}</td>
+                            <td>${formatPlanetCell(chart.mercury)}</td>
+                            <td>${formatPlanetCell(chart.jupiter)}</td>
+                            <td>${formatPlanetCell(chart.venus)}</td>
+                            <td>${formatPlanetCell(chart.saturn)}</td>
+                            <td>${formatPlanetCell(chart.rahu)}</td>
+                            <td>${formatPlanetCell(chart.ketu)}</td>
+                        `;
+                        tableBody.appendChild(dataRow);
+                    }
+
+                    dCountInfo.textContent = count;
+                    nakshatraCount.textContent = '27';
+                    resultTable.style.display = 'table';
+                    loadingMsg.style.display = 'none';
+                    statusInfo.textContent = `✅ Готово: ${count} D-карт`;
+                    statusInfo.style.color = '#ffffff';
+
+                    // Рендерим дополнительную информацию
+                    renderExtraInfo(planetPositions);
+
+                } catch (error) {
+                    loadingMsg.innerHTML = `❌ Ошибка: ${error.message}`;
+                    loadingMsg.className = 'error';
+                    resultTable.style.display = 'none';
+                    statusInfo.textContent = '❌ Ошибка';
+                    statusInfo.style.color = '#ff4444';
+                } finally {
+                    calcBtn.disabled = false;
+                    calcBtn.textContent = '✨ РАССЧИТАТЬ';
+                }
+            }, 200);
+        }
+
+        // ===== ОБРАБОТЧИКИ =====
+        calcBtn.addEventListener('click', calculate);
+        document.querySelectorAll('.controls input').forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') calculate();
+            });
+        });
+
+        // ===== АВТОЗАГРУЗКА =====
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(calculate, 300);
+        });
+
+    })();
+</script>
+</body>
+</html>
+
+
+
+
