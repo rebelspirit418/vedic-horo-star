@@ -120,5 +120,28 @@ var JC = (function () {
       [t.nak, nakNames[pc.nak], t.pada + ' ' + pc.pada], [t.yoga, t.YOGA[pc.yoga], (pc.yoga + 1) + ' / 27'], [t.karana, t.KAR[pc.karana], '½ ' + t.tithi.toLowerCase()]];
   }
 
-  return { compute: compute, info: info, panchang: panchang, yogas: yogas, panchangCells: panchangCells, T: T, jdFromMs: jdFromMs, n360: n360 };
+  var CITIES = [
+['Москва',55.7558,37.6173,'Europe/Moscow'],['Санкт-Петербург',59.9343,30.3351,'Europe/Moscow'],['Новосибирск',55.0084,82.9357,'Asia/Novosibirsk'],['Екатеринбург',56.8389,60.6057,'Asia/Yekaterinburg'],
+['Казань',55.7963,49.1088,'Europe/Moscow'],['Нижний Новгород',56.2965,43.9361,'Europe/Moscow'],['Самара',53.1959,50.1002,'Europe/Samara'],['Ростов-на-Дону',47.2357,39.7015,'Europe/Moscow'],
+['Краснодар',45.0355,38.9753,'Europe/Moscow'],['Сочи',43.6028,39.7342,'Europe/Moscow'],['Воронеж',51.672,39.1843,'Europe/Moscow'],['Волгоград',48.708,44.5133,'Europe/Volgograd'],
+['Пермь',58.0105,56.2502,'Asia/Yekaterinburg'],['Уфа',54.7388,55.9721,'Asia/Yekaterinburg'],['Челябинск',55.1644,61.4368,'Asia/Yekaterinburg'],['Омск',54.9885,73.3242,'Asia/Omsk'],
+['Красноярск',56.0153,92.8932,'Asia/Krasnoyarsk'],['Иркутск',52.287,104.305,'Asia/Irkutsk'],['Хабаровск',48.4802,135.0719,'Asia/Vladivostok'],['Владивосток',43.1155,131.8855,'Asia/Vladivostok'],
+['Калининград',54.7104,20.4522,'Europe/Kaliningrad'],['Минск',53.9006,27.559,'Europe/Minsk'],['Киев',50.4501,30.5234,'Europe/Kiev'],['Харьков',49.9935,36.2304,'Europe/Kiev'],['Одесса',46.4825,30.7233,'Europe/Kiev'],
+['Кишинёв',47.0105,28.8638,'Europe/Chisinau'],['Рига',56.9496,24.1052,'Europe/Riga'],['Вильнюс',54.6872,25.2797,'Europe/Vilnius'],['Таллин',59.437,24.7536,'Europe/Tallinn'],
+['Алматы',43.222,76.8512,'Asia/Almaty'],['Астана',51.1694,71.4491,'Asia/Almaty'],['Ташкент',41.2995,69.2401,'Asia/Tashkent'],['Бишкек',42.8746,74.5698,'Asia/Bishkek'],['Душанбе',38.5598,68.787,'Asia/Dushanbe'],
+['Тбилиси',41.7151,44.8271,'Asia/Tbilisi'],['Ереван',40.1792,44.4991,'Asia/Yerevan'],['Баку',40.4093,49.8671,'Asia/Baku'],
+['Дели',28.6139,77.209,'Asia/Kolkata'],['Мумбаи',19.076,72.8777,'Asia/Kolkata'],['Ченнаи',13.0827,80.2707,'Asia/Kolkata'],['Бенгалуру',12.9716,77.5946,'Asia/Kolkata'],['Хайдарабад',17.385,78.4867,'Asia/Kolkata'],
+['Калькутта',22.5726,88.3639,'Asia/Kolkata'],['Варанаси',25.3176,82.9739,'Asia/Kolkata'],['Ришикеш',30.0869,78.2676,'Asia/Kolkata'],['Вриндаван',27.565,77.6593,'Asia/Kolkata'],['Катманду',27.7172,85.324,'Asia/Kathmandu'],
+['Лондон',51.5074,-0.1278,'Europe/London'],['Берлин',52.52,13.405,'Europe/Berlin'],['Париж',48.8566,2.3522,'Europe/Paris'],['Стамбул',41.0082,28.9784,'Europe/Istanbul'],['Тель-Авив',32.0853,34.7818,'Asia/Jerusalem'],
+['Дубай',25.2048,55.2708,'Asia/Dubai'],['Бангкок',13.7563,100.5018,'Asia/Bangkok'],['Бали (Денпасар)',-8.65,115.2167,'Asia/Makassar'],['Нью-Йорк',40.7128,-74.006,'America/New_York'],
+['Лос-Анджелес',34.0522,-118.2437,'America/Los_Angeles'],['Окленд',-36.8485,174.7633,'Pacific/Auckland']];
+  // UTC offset (minutes) of IANA zone at local wall time y-m-d h:mi:s
+  function tzOffset(tz, y, mo, d, h, mi, s) {
+    var local = Date.UTC(y, mo - 1, d, h, mi, s || 0);
+    var at = function (ms) { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+      return Math.round((Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - ms) / 6e4); };
+    var o = at(local); return at(local - o * 6e4);
+  }
+
+  return { CITIES: CITIES, tzOffset: tzOffset, compute: compute, info: info, panchang: panchang, yogas: yogas, panchangCells: panchangCells, T: T, jdFromMs: jdFromMs, n360: n360 };
 })();
